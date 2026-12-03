@@ -27,3 +27,30 @@
     opacity: 0.65;
     vertical-align: middle;
 }
+
+/* Blog index */
+.blog-entry {
+    display: flow-root;
+    margin: 2rem 0;
+    padding-bottom: 1.5rem;
+}
+
+.blog-entry img {
+    width: 180px;
+    height: 135px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.blog-entry p {
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.blog-entry a {
+    text-decoration: none;
+}
+
+.blog-entry a:hover {
+    text-decoration: underline;
+}
