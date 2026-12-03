@@ -76,11 +76,18 @@ class TopLevelIndexRst:
 Growbies Documentation
 ======================
 
+.. image:: /_static/images/growbies_loop_logo.png
+
+Technical
+---------
 - `Owner's Manual <{{{DocumentType.MANUAL}}}/index.html>`_
 - `Gateway Documentation <{{{DocumentType.GATEWAY}}}/index.html>`_
 - `Firmware Documentation <{{{DocumentType.FIRMWARE}}}/index.html>`_
 
-.. image:: /_static/images/growbies_loop_logo.png
+Other
+-----
+- :doc: Development Blog <blog/index>
+- `Source Code `https://github.com/highvelcty/growbies`_
 
 """
     def __init__(self, documentation_sets: dict[DocumentType, VersionedDocumentations]):
