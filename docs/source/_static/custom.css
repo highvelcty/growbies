@@ -1,3 +1,7 @@
+.sidebar-version-selector {
+    padding-top: 2rem;
+}
+
 .sidebar-links a {
     display: block;
     margin-bottom: 0.75rem;
@@ -12,6 +16,11 @@
 
 .growbies-home.top-level {
     margin-top: 1.5rem;
+}
+
+/* No next/previous navigation on the top level index.rst */
+a.next-page[href="blog/index.html"] {
+    display: none;
 }
 
 /* Hide the documentation title in the mobile header. */

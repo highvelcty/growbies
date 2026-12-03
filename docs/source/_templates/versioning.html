@@ -14,19 +14,16 @@
 {% endif %}
 
 <div class="sidebar-links">
-    {% if versions %}
-    <a href="../index.html" class="docs-home">
-        ← Docs Home
-    </a>
-    {% else %}
+
     <a href="https://growbies.net" class="growbies-home top-level">
         ← Growbies Home
     </a>
-    {% endif %}
 
-    {% if versions %}
-    <a href="https://growbies.net" class="growbies-home">
-        ← Growbies Home
+    <!-- Only output the link to the docs home if not on the main docs index.rst page -->
+    {% if current_version is not none %}
+    <a href="https://docs.growbies.net" class="docs-home">
+        ← Docs Home
     </a>
     {% endif %}
+
 </div>

@@ -31,6 +31,10 @@ html_sidebars = {
         'sidebar/search.html',
         'sidebar/navigation.html',
     ],
+    'index': [
+        'versioning.html',
+        'sidebar/search.html',
+    ],
 }
 
 
@@ -43,6 +47,7 @@ html_css_files = [
 # --- Sphinx Multiversion
 # discovery - remote branches only. Disregard tags and local branches
 smv_remote_whitelist = r'^origin$'
+smv_prefer_remote_refs = True
 smv_tag_whitelist = ''
 
 # Put each revision in its own output directory.
