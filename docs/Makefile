@@ -23,8 +23,13 @@ multihtml: builddir
 		$(SPHINXMULTIVERSION) $(SOURCEDIR) $(BUILDDIR) $(SPHINXOPTS) $(O); \
 	)
 
-
 html: builddir
 	( \
-	$(SPHINXBUILD) -b html "$(SOURCEDIR)" "$(OUTPUTDIR)" $(SPHINXOPTS) $(O) \
+		$(SPHINXBUILD) -b html "$(SOURCEDIR)" "$(OUTPUTDIR)" $(SPHINXOPTS) $(O) \
+	)
+
+pdf: builddir
+	( \
+		$(SPHINXBUILD) -b latex "$(SOURCEDIR)" "$(BUILDDIR)/latex" $(SPHINXOPTS) $(O); \
+		cd "$(BUILDDIR)/latex" && make; \
 	)
