@@ -1,0 +1,29 @@
+{% if versions %}
+<div class="sidebar-version-selector">
+    <select id="version-select"
+            aria-label="{{ project }} Version"
+            onchange="window.location.href = this.value">
+        {% for item in versions | reverse %}
+        <option value="{{ item.url }}"
+                {% if item.name == current_version.name %}selected{% endif %}>
+            {{ item.name }}
+        </option>
+        {% endfor %}
+    </select>
+</div>
+{% endif %}
+
+<div class="sidebar-links">
+
+    <a href="https://growbies.net" class="growbies-home top-level">
+        ← Growbies Home
+    </a>
+
+    <!-- Only output the link to the docs home if not on the main docs index.rst page -->
+    {% if current_version is not none %}
+    <a href="https://docs.growbies.net" class="docs-home">
+        ← Docs Home
+    </a>
+    {% endif %}
+
+</div>

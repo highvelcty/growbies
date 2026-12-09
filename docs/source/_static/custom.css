@@ -1,0 +1,65 @@
+.sidebar-version-selector {
+    padding-top: 2rem;
+}
+
+.sidebar-links a {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.sidebar-links a:hover {
+    text-decoration: underline;
+}
+
+.growbies-home.top-level {
+    margin-top: 1.5rem;
+}
+
+/* No next/previous navigation on the top level index.rst */
+a.next-page[href="blog/index.html"] {
+    display: none;
+}
+
+/* Hide the documentation title in the mobile header. */
+.mobile-header .header-center .brand {
+    display: none;
+}
+
+.document-version {
+    display: inline-block;
+    margin-left: 0.5rem;
+    font-size: 0.45em;
+    font-weight: 400;
+    opacity: 0.65;
+    vertical-align: middle;
+}
+
+/* Blog index */
+.blog-entry {
+    display: flow-root;
+    margin: 2rem 0;
+    padding-bottom: 1.5rem;
+}
+
+.blog-entry img {
+    width: 180px;
+    height: 135px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.blog-entry p {
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.blog-entry a {
+    text-decoration: none;
+}
+
+.blog-entry a:hover {
+    text-decoration: underline;
+}

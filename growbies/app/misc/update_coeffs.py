@@ -5,15 +5,17 @@ import shlex
 import sys
 
 def main():
-    fuzzy_id = 'f60'
+    fuzzy_id = 'f8c'
 
-    overwrite_not_update = True
+    # Set True to simply plug the given values into the tables. Set False to add the given
+    # values to the values in the table.
+    overwrite_not_update = False
 
     # Insert `None` or omit to keep existing.
     new_sensor_coeffs = {
-        0: (None, None, None, 1.615746, 1.214507, .018552),
-        1: (None, None, None, 17.480901, -2.923255, .057110),
-        2: (None, None, None, .0297104, -1.458580, .008890),
+        0: (None, None, None, 2.291927, -.159622, .001041),
+        1: (None, None, None, -4.643151, .103710, -.003116),
+        2: (None, None, None, 1.205361, -.243947, .003015),
     }
 
     proc = run(f"growbies nvm cal {fuzzy_id}")
@@ -39,7 +41,7 @@ def main():
     for sensor_idx, coeffs in updated_coeffs.items():
         cmd = (
                 f"growbies nvm cal {fuzzy_id} --coeffs {sensor_idx} "
-                + " ".join(str(c) for c in coeffs)
+                + " ".join(f'{c:.6f}' for c in coeffs)
         )
         run(cmd)
     proc = run(f'growbies nvm cal {fuzzy_id}')

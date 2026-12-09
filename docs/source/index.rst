@@ -1,8 +1,16 @@
-Welcome to Growbies!
+Growbies Documentation
+======================
 
-.. image:: binary/growbies.png
+.. image:: /_static/images/growbies_loop_logo.png
 
-A feedback-control, based on networks of things and machine learning, for agriculture.
+- `Owner's Manual <manual-1.0.17/index.html>`_
+- `Gateway Documentation <gateway-0.0.2/index.html>`_
+- `Firmware Documentation <firmware-1.0.17/index.html>`_
+- :doc:`Development Blog <blog/index>`
+- `Source Code <https://github.com/highvelcty/growbies>`_
 
-`Source Repository <https://github.com/highvelcty/growbies>`_
+.. toctree::
+    :hidden:
+    
+    blog/index
 

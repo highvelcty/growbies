@@ -23,7 +23,7 @@ parser = ArgumentParser(description=pkg_doc, formatter_class=RawDescriptionHelpF
 parsers = {CMD: parser}
 parser_adder = parser.add_subparsers(dest=CMD, required=True)
 
-for cmd in ServiceOp:
+for cmd in ServiceOp.external():
     parsers[cmd] = parser_adder.add_parser(cmd, description=cmd.description, help=cmd.help,
                                            formatter_class=RawDescriptionHelpFormatter)
 
@@ -47,7 +47,7 @@ from .common.utils.privileges import drop_privileges
 
 from growbies.protocol.resp import DeviceError
 from growbies.service.common import (ServiceCmd, ServiceOp, ServiceCmdError, TBaseServiceCmd)
-from growbies.service.queue import IDQueue, ServiceQueue
+from growbies.service.service_queue import IDQueue, ServiceQueue
 
 drop_privileges()
 

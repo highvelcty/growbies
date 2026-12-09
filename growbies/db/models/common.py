@@ -52,15 +52,6 @@ class BaseTableEngine(Generic[TSQLModel], ABC):
         self._engine = engine
 
 class BaseNamedTableEngine(BaseTableEngine):
-
-    # def _make_get_stmt(self, fuzzy_id: str | UUID):
-    #     return select(self.model_class).where(
-    #         or_(
-    #             cast(self.model_class.name, String).ilike(f"%{fuzzy_id}%"),
-    #             cast(self.model_class.id, String).ilike(f"{fuzzy_id}%"),
-    #         )
-    #     )
-
     def _make_get_stmt(self, fuzzy_id: str | UUID):
         conditions = [cast(self.model_class.id, String).ilike(f"{fuzzy_id}%")]
 
@@ -77,14 +68,6 @@ class BaseNamedTableEngine(BaseTableEngine):
                 stmt = stmt.options(selectinload(rel))
             results = session.exec(stmt).all()
             return results
-
-            # Convert to DTOs
-            # Exclude datapoints from DTO conversion
-            # meyere
-            # return [
-            #     self.model_class.model_validate(obj.model_dump(exclude={}))
-            #     for obj in results
-            # ]
 
     def _get_exact(self, name: str, *relationships) -> Optional[TSQLModel]:
         with self._engine.new_session() as session:
