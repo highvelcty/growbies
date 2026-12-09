@@ -59,6 +59,19 @@ class RepoPaths(Enum):
 
 # noinspection PyUnresolvedReferences
 class InstallPaths(Enum):
+    @classmethod
+    def config_dir(cls) -> Path:
+        config_dir = os.environ.get('GROWBIES_CONFIG_DIR')
+        return Path(config_dir) if config_dir else cls.ETC_GROWBIES.value
+
+    @classmethod
+    def config_file(cls) -> Path:
+        return cls.config_dir() / cls.ETC_GROWBIES_CFG.value.name
+
+    @classmethod
+    def secrets_file(cls) -> Path:
+        return cls.config_dir() / cls.ETC_GROWBIES_SECRETS_CFG.value.name
+
     APPNAME = constants.APPNAME.lower()
 
     # /usr/bin
@@ -93,6 +106,7 @@ class InstallPaths(Enum):
     ETC = Path(f'/etc')
     ETC_GROWBIES = ETC / APPNAME
     ETC_GROWBIES_CFG = ETC_GROWBIES / 'growbies.cfg'
+    ETC_GROWBIES_SECRETS_CFG = ETC_GROWBIES / 'secrets.cfg'
 
     SYS_BUS_USB_DEVICES = Path('/sys/bus/usb/devices')
     DEV = Path('/dev')
