@@ -5,6 +5,7 @@ from pathlib import Path
 
 from growbies.constants import APPNAME
 from growbies.common.utils.paths import InstallPaths
+from growbies.common.utils.environment import EnvironmentKey, get
 
 
 @dataclass
@@ -26,11 +27,19 @@ class Gateway:
 
 
 @dataclass
+class Django:
+    """Django configuration."""
+    debug: bool = False
+    allowed_hosts: list[str] = field(default_factory=lambda: ['localhost', '127.0.0.1'])
+
+
+@dataclass
 class Cfg:
     class Section(StrEnum):
         ACCOUNT = 'account'
         DATABASE = 'database'
         GATEWAY = 'gateway'
+        DJANGO = 'django'
 
     class AccountSectionKey(StrEnum):
         NAME = 'name'
@@ -41,9 +50,14 @@ class Cfg:
     class GatewaySectionKey(StrEnum):
         NAME = 'name'
 
+    class DjangoSectionKey(StrEnum):
+        DEBUG = 'debug'
+        ALLOWED_HOSTS = 'allowed_hosts'
+
     account: Account = field(default_factory=Account)
     database: Database = field(default_factory=Database)
     gateway: Gateway = field(default_factory=Gateway)
+    django: Django = field(default_factory=Django)
 
     @property
     def path(self) -> Path:
@@ -51,7 +65,7 @@ class Cfg:
         return InstallPaths.config_file()
 
     def __post_init__(self):
-        """Load configuration from file automatically on construction."""
+        """Load configuration from file and environment."""
         if self.path.exists():
             cfg = configparser.ConfigParser()
             cfg.read(self.path)
@@ -71,6 +85,52 @@ class Cfg:
                 self.GatewaySectionKey.NAME,
                 fallback=self.gateway.name
             )
+            self.django.debug = cfg.getboolean(
+                self.Section.DJANGO,
+                self.DjangoSectionKey.DEBUG,
+                fallback=self.django.debug
+            )
+            self.django.allowed_hosts = [
+                host.strip()
+                for host in cfg.get(
+                    self.Section.DJANGO,
+                    self.DjangoSectionKey.ALLOWED_HOSTS,
+                    fallback=','.join(self.django.allowed_hosts)
+                ).split(',')
+                if host.strip()
+            ]
+
+        self.account.name = get(
+            EnvironmentKey.ACCOUNT_NAME,
+            self.account.name
+        )
+        self.database.address = get(
+            EnvironmentKey.DATABASE_ADDRESS,
+            self.database.address
+        )
+        self.gateway.name = get(
+            EnvironmentKey.GATEWAY_NAME,
+            self.gateway.name
+        )
+
+        debug = get(EnvironmentKey.DJANGO_DEBUG)
+        if debug is not None:
+            try:
+                self.django.debug = configparser.ConfigParser.BOOLEAN_STATES[
+                    debug.strip().lower()
+                ]
+            except KeyError:
+                raise ValueError(
+                    f'Invalid boolean value for {EnvironmentKey.DJANGO_DEBUG}: {debug!r}'
+                ) from None
+
+        allowed_hosts = get(EnvironmentKey.DJANGO_ALLOWED_HOSTS)
+        if allowed_hosts is not None:
+            self.django.allowed_hosts = [
+                host.strip()
+                for host in allowed_hosts.split(',')
+                if host.strip()
+            ]
 
     def save(self):
         """Save configuration to file."""
@@ -86,6 +146,10 @@ class Cfg:
         cfg[self.Section.GATEWAY] = {
             self.GatewaySectionKey.NAME: self.gateway.name
         }
+        cfg[self.Section.DJANGO] = {
+            self.DjangoSectionKey.DEBUG: str(self.django.debug).lower(),
+            self.DjangoSectionKey.ALLOWED_HOSTS: ','.join(self.django.allowed_hosts)
+        }
 
         with self.path.open('w') as f:
             cfg.write(f)
@@ -98,7 +162,10 @@ class Cfg:
             f"[{self.Section.DATABASE}]\n"
             f"{self.DatabaseSectionKey.ADDRESS} = {self.database.address}\n",
             f"[{self.Section.GATEWAY}]\n"
-            f"{self.GatewaySectionKey.NAME} = {self.gateway.name}\n"
+            f"{self.GatewaySectionKey.NAME} = {self.gateway.name}\n",
+            f"[{self.Section.DJANGO}]\n"
+            f"{self.DjangoSectionKey.DEBUG} = {str(self.django.debug).lower()}\n"
+            f"{self.DjangoSectionKey.ALLOWED_HOSTS} = {','.join(self.django.allowed_hosts)}\n"
         ]
         return ''.join(parts)
 

@@ -11,7 +11,9 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
-import os
+
+from django.core.exceptions import ImproperlyConfigured
+from growbies.cfg import get_cfg, get_secrets
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,19 +22,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
+# Growbies configuration
+cfg = get_cfg()
+secrets = get_secrets()
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = bool(os.environ.get('DJANGO_DEBUG', 'False'))
+SECRET_KEY = secrets.django.secret_key
+if not SECRET_KEY:
+    raise ImproperlyConfigured(
+        'Django SECRET_KEY is missing. Configure it in secrets.cfg '
+        'or set GROWBIES_DJANGO_SECRET_KEY.'
+    )
 
-ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.environ.get(
-        'DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1'
-    ).split(',')
-    if host.strip()
-]
+DEBUG = cfg.django.debug
+ALLOWED_HOSTS = cfg.django.allowed_hosts
 
 # Application definition
 
