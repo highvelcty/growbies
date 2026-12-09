@@ -2,6 +2,7 @@ from enum import Enum
 from pathlib import Path
 
 from growbies import constants
+from . import environment
 
 _REPO_ROOT = Path(__file__).parent.parent.parent.resolve()
 
@@ -61,7 +62,7 @@ class RepoPaths(Enum):
 class InstallPaths(Enum):
     @classmethod
     def config_dir(cls) -> Path:
-        config_dir = os.environ.get('GROWBIES_CONFIG_DIR')
+        config_dir = environment.get(environment.EnvironmentKey.CONFIG_DIR, str(cls.ETC_GROWBIES.value))
         return Path(config_dir) if config_dir else cls.ETC_GROWBIES.value
 
     @classmethod

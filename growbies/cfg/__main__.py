@@ -44,7 +44,7 @@ if SubCmd.INIT == sub_cmd:
                 print('Unrecognized input.')
     _cfg = Cfg()
     _cfg.save()
-    print(f'Initialized {APPNAME.capitalize()} configuration at: {_cfg.PATH}')
+    print(f'Initialized {APPNAME.capitalize()} configuration at: {_cfg.path}')
 else:
     print(Cfg())
 
