@@ -26,6 +26,9 @@ output/*
 # IDE
 .idea
 
-
 # Platformio
 endpoint/arduino/.pio/*
+
+# SQLite databases
+*.sqlite3
+*.sqlite3-journal
