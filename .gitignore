@@ -32,3 +32,6 @@ endpoint/arduino/.pio/*
 # SQLite databases
 *.sqlite3
 *.sqlite3-journal
+
+# Secrets
+cfg/secrets.cfg
