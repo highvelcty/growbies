@@ -1,6 +1,6 @@
 from argparse import ArgumentParser
 
-from growbies.device_protocol.common import MassUnitsType
+from growbies.device.protocol.common import MassUnitsType
 from growbies.cli.common import Param as CommonParam
 
 class Param:

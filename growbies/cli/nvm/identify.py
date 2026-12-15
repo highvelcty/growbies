@@ -1,8 +1,8 @@
 from argparse import ArgumentParser
 
 from growbies.cli.common import Param as CommonParam
-from growbies.device_protocol.common import identify as id_mod
-from growbies.device_protocol.common import MassUnitsType
+from growbies.device.protocol.common import identify as id_mod
+from growbies.device.protocol.common import MassUnitsType
 
 class Param:
     INIT = 'init'

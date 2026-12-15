@@ -1,9 +1,9 @@
 from unittest import TestCase
 import ctypes
 
-from growbies.device_protocol.common.calibration import (Calibration, CalibrationHdr, NvmCalibration,
+from growbies.device.protocol.common.calibration import (Calibration, CalibrationHdr, NvmCalibration,
                                                          SensorCalibration)
-from growbies.device_protocol.common.nvm import NvmHdr
+from growbies.device.protocol.common.nvm import NvmHdr
 
 class Test(TestCase):
     def test_calibration_hdr(self):

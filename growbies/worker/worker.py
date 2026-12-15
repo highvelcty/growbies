@@ -11,11 +11,11 @@ from serial.serialutil import SerialException
 from growbies.common.utils.types import DeviceID, WorkerID
 from growbies.constants import UINT8_MAX
 from growbies.db.engine import get_db_engine
-from growbies.device_protocol.cmd import TDeviceCmd, ReadDeviceCmd
-from growbies.device_protocol.resp import (DeviceRespOp, DeviceError, ErrorDeviceResp,
+from growbies.device.protocol.cmd import TDeviceCmd, ReadDeviceCmd
+from growbies.device.protocol.resp import (DeviceRespOp, DeviceError, ErrorDeviceResp,
                                            RespPacketHdr, TDeviceResp)
-from growbies.device_protocol.common.log import DeviceLog
-from growbies.device_protocol.common.read import DataPoint
+from growbies.device.protocol.common.log import DeviceLog
+from growbies.device.protocol.common.read import DataPoint
 from growbies.service.cmd.ls import get_device_monitor_singleton
 from growbies.service.common import ServiceCmdError
 from growbies.session import log

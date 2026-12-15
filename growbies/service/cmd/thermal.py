@@ -5,8 +5,8 @@ from ..common import ServiceCmd
 from growbies.cli.common import Param
 from growbies.cli.thermal import ModParam
 from growbies.db.engine import get_db_engine
-from growbies.device_protocol.cmd import GetThermalDeviceStateCmd, SetThermalDeviceStateCmd
-from growbies.device_protocol.common.thermal import ThermalDeviceState
+from growbies.device.protocol.cmd import GetThermalDeviceStateCmd, SetThermalDeviceStateCmd
+from growbies.device.protocol.common.thermal import ThermalDeviceState
 from growbies.service.cmd.ls import get_device_monitor_singleton
 from growbies.worker.pool import get_pool
 

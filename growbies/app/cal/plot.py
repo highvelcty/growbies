@@ -12,7 +12,7 @@ from .cli import Action, PlotAction
 from growbies.cli.common import Param as CommonParam
 from growbies.db.engine import get_db_engine
 from growbies.db.models.session import Session
-from growbies.device_protocol.common.calibration import REF_TEMPERATURE_C
+from growbies.device.protocol.common.calibration import REF_TEMPERATURE_C
 from growbies.service.common import ServiceCmdError
 from growbies.common.utils.report import short_uuid
 from growbies.common.utils.timestamp import FMT_DT_INT

@@ -45,7 +45,7 @@ import logging
 import sys
 from .common.utils.privileges import drop_privileges
 
-from growbies.device_protocol.resp import DeviceError
+from growbies.device.protocol.resp import DeviceError
 from growbies.service.common import (ServiceCmd, ServiceOp, ServiceCmdError, TBaseServiceCmd)
 from growbies.service.service_queue import IDQueue, ServiceQueue
 

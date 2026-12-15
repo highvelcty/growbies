@@ -3,8 +3,8 @@ import logging
 
 from growbies.cli.common import Param as CommonParam
 from growbies.db.engine import get_db_engine
-from growbies.device_protocol.common import calibration as cal_mod
-from growbies.device_protocol.cmd import GetCalibrationDeviceCmd, SetCalibrationDeviceCmd
+from growbies.device.protocol.common import calibration as cal_mod
+from growbies.device.protocol.cmd import GetCalibrationDeviceCmd, SetCalibrationDeviceCmd
 from growbies.service.common import ServiceCmd, ServiceCmdError
 from growbies.service.cmd.ls import get_device_monitor_singleton
 from growbies.worker.pool import get_pool
