@@ -8,7 +8,7 @@ from growbies.device.protocol.resp import DeviceError
 from growbies.service.cmd import cal, device, project, read, session, tag, thermal, user
 from growbies.service.cmd import nvm
 from growbies.session import get_session
-from growbies.worker.pool import get_pool
+from growbies.device.worker.pool import get_pool
 
 logger = logging.getLogger(__name__)
 

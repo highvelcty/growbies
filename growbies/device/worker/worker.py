@@ -19,7 +19,7 @@ from growbies.device.protocol.common.read import DataPoint
 from growbies.service.cmd.ls import get_device_monitor_singleton
 from growbies.service.common import ServiceCmdError
 from growbies.session import log
-from growbies.worker.slip import SerialIntf
+from growbies.device.worker.slip import SerialIntf
 
 logger = logging.getLogger(__name__)
 

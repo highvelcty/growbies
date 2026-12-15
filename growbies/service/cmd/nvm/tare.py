@@ -7,7 +7,7 @@ from growbies.cli.nvm.tare import Param
 from growbies.device.protocol.common import tare as tare_mod
 from growbies.device.protocol.cmd import GetTareDeviceCmd, SetTareDeviceCmd
 from growbies.service.cmd.ls import get_device_monitor_singleton
-from growbies.worker.pool import get_pool
+from growbies.device.worker.pool import get_pool
 
 logger = logging.getLogger(__name__)
 
