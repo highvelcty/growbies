@@ -8,8 +8,9 @@ from growbies.cli.session import Entity
 from growbies.db.engine import get_db_engine
 from growbies.db.models.session import Session
 from growbies.db.models.common import BuiltinTagName
-from growbies.service.common import NoResultsServiceCmdError, ServiceCmd, ServiceCmdError
-from growbies.service.cmd.ls import get_device_monitor_singleton
+from growbies.service.protocol.cmd import ServiceCmd
+from growbies.service.protocol.exc import NoResultsServiceCmdError, ServiceCmdError
+from growbies.service.exec.ls import get_device_monitor_singleton
 
 logger = logging.getLogger(__name__)
 

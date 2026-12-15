@@ -9,7 +9,7 @@ from prettytable import PrettyTable
 
 from .common import BaseStructure
 from growbies.constants import UINT8_MAX
-from growbies.service.common import ServiceCmdError
+from growbies.service.protocol.exc import ServiceCmdError
 from growbies.common.utils.report import format_dropped_bytes, INDENT, list_str_wrap
 from growbies.common.utils.timestamp import get_utc_iso_ts_str, get_utc_dt, TS_t
 

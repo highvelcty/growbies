@@ -6,7 +6,8 @@ from growbies.cli.nvm import SubCmd
 from growbies.device.protocol.common.calibration import Calibration
 from growbies.device.protocol.common.identify import TNvmIdentify
 from growbies.device.protocol.common.tare import Tares
-from growbies.service.common import ServiceOp, ServiceCmd, ServiceCmdError
+from growbies.service.protocol.cmd import ServiceOp, ServiceCmd
+from growbies.service.protocol.exc import ServiceCmdError
 
 __all__ = ['execute']
 

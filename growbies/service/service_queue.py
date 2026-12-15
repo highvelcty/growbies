@@ -9,7 +9,7 @@ import time
 
 from inotify_simple import INotify, flags
 
-from growbies.service.common import TBaseServiceCmd
+from growbies.service.protocol.cmd import TBaseServiceCmd
 from growbies.common.utils.filelock import FileLock
 from growbies.common.utils.paths import InstallPaths
 from growbies.common.utils.types import Pickleable_t

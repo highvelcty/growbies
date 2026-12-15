@@ -4,7 +4,7 @@ from growbies.cli.cal.ls import Param
 from growbies.db.engine import get_db_engine
 from growbies.db.models.session import Sessions
 from growbies.db.models.tag import BuiltinTagName
-from growbies.service.common import ServiceCmd
+from growbies.service.protocol.cmd import ServiceCmd
 
 logger = logging.getLogger(__name__)
 

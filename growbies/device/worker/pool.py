@@ -1,8 +1,8 @@
 import logging
 from .worker import Worker
 from growbies.db.engine import get_db_engine
-from growbies.service.common import ServiceCmdError
-from growbies.service.cmd.ls import DeviceMonitor
+from growbies.service.protocol.exc import ServiceCmdError
+from growbies.service.exec.ls import DeviceMonitor
 from growbies.common.utils.types import DeviceID, WorkerID
 
 logger = logging.getLogger(__name__)

@@ -12,6 +12,9 @@ clean:
 install:
 	./"${PATH_DEBIAN_INSTALL_SH}"
 
+binary: build
+	dh binary
+
 %:
 	dh "$@"
 

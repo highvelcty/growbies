@@ -10,7 +10,7 @@ from .common import BaseTable, BaseNamedTableEngine, BuiltinTagName, SortedTable
 from .link import SessionTagLink
 from .session import Session
 from growbies.constants import TABLE_COLUMN_WIDTH
-from growbies.service.common import ServiceCmdError
+from growbies.service.protocol.exc import ServiceCmdError
 from growbies.common.utils.report import short_uuid
 
 class Tag(BaseTable, table=True):

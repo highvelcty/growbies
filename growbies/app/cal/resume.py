@@ -2,7 +2,7 @@ import logging
 
 from growbies.cli.common import Param as CommonParam
 from growbies.db.engine import get_db_engine
-from growbies.service.common import ServiceCmd
+from growbies.service.protocol.cmd import ServiceCmd
 
 logger = logging.getLogger(__name__)
 

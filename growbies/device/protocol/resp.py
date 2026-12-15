@@ -11,7 +11,7 @@ from .common.log import DeviceLog
 from .common.read import DataPoint
 from .common.tare import NvmTare
 from .common.thermal import ThermalDeviceState
-from growbies.service.common import ServiceCmdError
+from growbies.service.protocol.exc import ServiceCmdError
 from growbies.common.enum import DeviceErrorCode
 
 logger = logging.getLogger(__name__)

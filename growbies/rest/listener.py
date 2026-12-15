@@ -7,7 +7,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
 from urllib.parse import urlparse
 
-from growbies.service.common import ServiceCmd, ServiceOp, ServiceCmdError
+from growbies.service.protocol.cmd import ServiceCmd, ServiceOp
+from growbies.service.protocol.exc import ServiceCmdError
 from growbies.service.service_queue import ServiceQueue, IDQueue
 
 logger = logging.getLogger(__name__)

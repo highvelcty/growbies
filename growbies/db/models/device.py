@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from .session import Session
 from growbies.common.utils.report import format_8bit_binary, short_uuid
 from growbies.common.utils.types import Serial_t
-from growbies.service.common import NoResultsServiceCmdError, MultipleResultsServiceCmdError
+from growbies.service.protocol.exc import NoResultsServiceCmdError, MultipleResultsServiceCmdError
 
 logger = logging.getLogger(__name__)
 

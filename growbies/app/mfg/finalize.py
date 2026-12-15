@@ -7,7 +7,7 @@ from growbies.app.common.run_cmd import run_cmd
 from growbies.cli.common import Param
 from growbies.db.engine import get_db_engine
 from growbies.device.protocol.common import identify
-from growbies.service.cmd.ls import get_device_monitor_singleton
+from growbies.service.exec.ls import get_device_monitor_singleton
 
 logger = logging.getLogger(__name__)
 

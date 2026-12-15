@@ -1,7 +1,8 @@
 from typing import Any, Optional
 import logging
 
-from growbies.service.common import ServiceCmd, ServiceCmdError, ServiceOp
+from growbies.service.protocol.cmd import ServiceCmd, ServiceOp
+from growbies.service.protocol.exc import ServiceCmdError
 from growbies.cli.common import Param as CommonParam
 from growbies.cli.nvm.identify import Param
 from growbies.common.utils.types import DeviceID
@@ -10,7 +11,7 @@ from growbies.device.protocol.cmd import (GetIdentifyDeviceCmd, SetIdentifyDevic
                                           SetIdentifyDeviceCmd4, SetIdentifyDeviceCmd5,
                                           SetIdentifyDeviceCmd6, SetIdentifyDeviceCmd7)
 from growbies.device.protocol.common.identify import TNvmIdentify, Identify
-from growbies.service.cmd.ls import get_device_monitor_singleton
+from growbies.service.exec.ls import get_device_monitor_singleton
 from growbies.device.worker.pool import get_pool
 
 logger = logging.getLogger(__name__)

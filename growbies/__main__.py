@@ -4,7 +4,7 @@ from growbies.cli import cal
 from growbies.cli import thermal
 from growbies.cli import nvm
 from growbies.cli.common import CMD
-from growbies.service.common import ServiceOp
+from growbies.service.protocol.cmd import ServiceOp
 import argcomplete
 from . import __doc__ as pkg_doc
 
@@ -46,7 +46,8 @@ import sys
 from .common.utils.privileges import drop_privileges
 
 from growbies.device.protocol.resp import DeviceError
-from growbies.service.common import (ServiceCmd, ServiceOp, ServiceCmdError, TBaseServiceCmd)
+from growbies.service.protocol.cmd import (ServiceCmd, ServiceOp, TBaseServiceCmd)
+from growbies.service.protocol.exc import ServiceCmdError
 from growbies.service.service_queue import IDQueue, ServiceQueue
 
 drop_privileges()

@@ -3,7 +3,8 @@ import logging
 from growbies.app.cal import evaluate, ls, mon, new, resume, stop
 from growbies.cli.common import SUBCMD
 from growbies.cli.cal import SubCmd
-from growbies.service.common import ServiceOp, ServiceCmd, ServiceCmdError
+from growbies.service.protocol.cmd import ServiceOp, ServiceCmd
+from growbies.service.protocol.exc import ServiceCmdError
 
 __all__ = ['execute']
 

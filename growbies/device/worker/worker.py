@@ -16,8 +16,8 @@ from growbies.device.protocol.resp import (DeviceRespOp, DeviceError, ErrorDevic
                                            RespPacketHdr, TDeviceResp)
 from growbies.device.protocol.common.log import DeviceLog
 from growbies.device.protocol.common.read import DataPoint
-from growbies.service.cmd.ls import get_device_monitor_singleton
-from growbies.service.common import ServiceCmdError
+from growbies.service.exec.ls import get_device_monitor_singleton
+from growbies.service.protocol.exc import ServiceCmdError
 from growbies.session import log
 from growbies.device.worker.slip import SerialIntf
 

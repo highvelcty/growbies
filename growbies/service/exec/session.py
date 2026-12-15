@@ -75,7 +75,7 @@ def main():
     import sys
 
     from growbies.cli.session import make_cli
-    from growbies.service.common import ServiceOp, ServiceCmd
+    from growbies.service.protocol.cmd import ServiceOp, ServiceCmd
 
     parser = ArgumentParser(description='Session interface.',
                              formatter_class=RawDescriptionHelpFormatter)

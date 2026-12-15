@@ -14,7 +14,7 @@ import pyudev
 from growbies.common.utils.paths import InstallPaths
 from growbies.db.engine import get_db_engine
 from growbies.db.models.device import Device, DeviceEngine, Devices, ConnectionState
-from growbies.service.common import ServiceCmdError
+from growbies.service.protocol.exc import ServiceCmdError
 from growbies.session import get_session
 
 logger = logging.getLogger(__name__)

@@ -7,7 +7,7 @@ from growbies.cli.thermal import ModParam
 from growbies.db.engine import get_db_engine
 from growbies.device.protocol.cmd import GetThermalDeviceStateCmd, SetThermalDeviceStateCmd
 from growbies.device.protocol.common.thermal import ThermalDeviceState
-from growbies.service.cmd.ls import get_device_monitor_singleton
+from growbies.service.exec.ls import get_device_monitor_singleton
 from growbies.device.worker.pool import get_pool
 
 logger = logging.getLogger(__name__)

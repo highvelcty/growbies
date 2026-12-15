@@ -10,7 +10,7 @@ from sqlmodel import SQLModel, select
 
 if TYPE_CHECKING:
     from growbies.db.engine import DBEngine
-from growbies.service.common import (ServiceCmdError, MultipleResultsServiceCmdError,
+from growbies.service.protocol.exc import (ServiceCmdError, MultipleResultsServiceCmdError,
     NoResultsServiceCmdError)
 from growbies.common.utils.report import short_uuid, TABLE_COLUMN_WIDTH
 

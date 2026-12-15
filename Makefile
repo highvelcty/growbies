@@ -8,7 +8,7 @@ build/paths.env: build_lib/export_paths.py
 
 include build/paths.env
 
-src_watch := $(shell find ${PATH_APPNAME} -type f)
+src_watch := $(shell find "${PATH_APPNAME}" \( -type f -o -type d \))
 
 ### Interface ######################################################################################
 clean:
