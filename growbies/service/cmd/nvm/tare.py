@@ -4,8 +4,8 @@ import logging
 from growbies.service.common import ServiceCmd, ServiceCmdError
 from growbies.cli.common import Param as CommonParam
 from growbies.cli.nvm.tare import Param
-from growbies.protocol.common import tare as tare_mod
-from growbies.protocol.cmd import GetTareDeviceCmd, SetTareDeviceCmd
+from growbies.device_protocol.common import tare as tare_mod
+from growbies.device_protocol.cmd import GetTareDeviceCmd, SetTareDeviceCmd
 from growbies.service.cmd.ls import get_device_monitor_singleton
 from growbies.worker.pool import get_pool
 

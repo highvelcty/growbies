@@ -5,11 +5,11 @@ from growbies.service.common import ServiceCmd, ServiceCmdError, ServiceOp
 from growbies.cli.common import Param as CommonParam
 from growbies.cli.nvm.identify import Param
 from growbies.common.utils.types import DeviceID
-from growbies.protocol.cmd import (GetIdentifyDeviceCmd, SetIdentifyDeviceCmd1,
-                                   SetIdentifyDeviceCmd2, SetIdentifyDeviceCmd3,
-                                   SetIdentifyDeviceCmd4, SetIdentifyDeviceCmd5,
-                                   SetIdentifyDeviceCmd6, SetIdentifyDeviceCmd7)
-from growbies.protocol.common.identify import TNvmIdentify, Identify
+from growbies.device_protocol.cmd import (GetIdentifyDeviceCmd, SetIdentifyDeviceCmd1,
+                                          SetIdentifyDeviceCmd2, SetIdentifyDeviceCmd3,
+                                          SetIdentifyDeviceCmd4, SetIdentifyDeviceCmd5,
+                                          SetIdentifyDeviceCmd6, SetIdentifyDeviceCmd7)
+from growbies.device_protocol.common.identify import TNvmIdentify, Identify
 from growbies.service.cmd.ls import get_device_monitor_singleton
 from growbies.worker.pool import get_pool
 

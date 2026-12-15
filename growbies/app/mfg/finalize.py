@@ -6,7 +6,7 @@ from argparse import Namespace
 from growbies.app.common.run_cmd import run_cmd
 from growbies.cli.common import Param
 from growbies.db.engine import get_db_engine
-from growbies.protocol.common import identify
+from growbies.device_protocol.common import identify
 from growbies.service.cmd.ls import get_device_monitor_singleton
 
 logger = logging.getLogger(__name__)

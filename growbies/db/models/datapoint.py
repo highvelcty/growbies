@@ -13,8 +13,8 @@ from .common import BaseTable, BaseTableEngine, SortedTable
 from .link import SessionDataPointLink
 if TYPE_CHECKING:
     from .session import Session
-from growbies.protocol.common.read import DataPoint as DeviceDataPoint
-from growbies.protocol.cmd import ReadDeviceCmd
+from growbies.device_protocol.common.read import DataPoint as DeviceDataPoint
+from growbies.device_protocol.cmd import ReadDeviceCmd
 from growbies.common.utils.types import (DeviceID, TareID)
 from growbies.common.utils import timestamp
 

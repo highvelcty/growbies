@@ -4,7 +4,7 @@ from .cmd.ls import (get_device_monitor_singleton, make_device_monitor_singleton
                      stop_device_monitor_singleton)
 from .common import ServiceCmd, ServiceOp, ServiceCmdError
 from .service_queue import ServiceQueue, IDQueue
-from growbies.protocol.resp import DeviceError
+from growbies.device_protocol.resp import DeviceError
 from growbies.service.cmd import cal, device, project, read, session, tag, thermal, user
 from growbies.service.cmd import nvm
 from growbies.session import get_session

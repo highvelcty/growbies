@@ -4,8 +4,8 @@ from ..common import ServiceCmd, ServiceCmdError
 from growbies.cli.common import Param as CommonParam
 from growbies.cli.read import Param
 from growbies.db.engine import get_db_engine
-from growbies.protocol.common.read import DataPoint
-from growbies.protocol.cmd import ReadDeviceCmd
+from growbies.device_protocol.common.read import DataPoint
+from growbies.device_protocol.cmd import ReadDeviceCmd
 from growbies.service.cmd.ls import get_device_monitor_singleton
 from growbies.worker.pool import get_pool
 

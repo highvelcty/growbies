@@ -3,9 +3,9 @@ import logging
 from . import calibration, identify, tare
 from growbies.cli.common import SUBCMD
 from growbies.cli.nvm import SubCmd
-from growbies.protocol.common.calibration import Calibration
-from growbies.protocol.common.identify import TNvmIdentify
-from growbies.protocol.common.tare import Tares
+from growbies.device_protocol.common.calibration import Calibration
+from growbies.device_protocol.common.identify import TNvmIdentify
+from growbies.device_protocol.common.tare import Tares
 from growbies.service.common import ServiceOp, ServiceCmd, ServiceCmdError
 
 __all__ = ['execute']

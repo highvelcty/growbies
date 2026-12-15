@@ -13,8 +13,8 @@ import queue
 
 import serial
 
-from growbies.protocol.cmd import TDeviceCmd, CmdPacketHdr
-from growbies.protocol.resp import TDeviceResp, DeviceRespOp, RespPacketHdr
+from growbies.device_protocol.cmd import TDeviceCmd, CmdPacketHdr
+from growbies.device_protocol.resp import TDeviceResp, DeviceRespOp, RespPacketHdr
 from growbies.session import log
 from growbies.common.utils.bufstr import BufStr
 from growbies.common.utils.crc import crc_ccitt16
