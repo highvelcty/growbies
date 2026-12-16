@@ -1,4 +1,3 @@
-from enum import IntFlag
 from typing import Optional, TYPE_CHECKING
 import logging
 import uuid
@@ -16,14 +15,11 @@ if TYPE_CHECKING:
 from growbies.common.utils.report import format_8bit_binary, short_uuid
 from growbies.common.utils.types import Serial_t
 from growbies.service.protocol.exc import NoResultsServiceCmdError, MultipleResultsServiceCmdError
+from growbies.service.protocol.base.device import DeviceBase, ConnectionState
 
 logger = logging.getLogger(__name__)
 
-class ConnectionState(IntFlag):
-    INITIAL     = 0x00
-    ACTIVE      = 0x02
-
-class Device(BaseTable, table=True):
+class Device(BaseTable, DeviceBase, table=True):
     class Key:
         ID = 'id'
         NAME = 'name'
@@ -35,7 +31,6 @@ class Device(BaseTable, table=True):
         STATE = 'state'
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
-    name: str = Field(default='')
     gateway: uuid.UUID = Field(
         sa_column=Column(
             UUID(as_uuid=True),
@@ -47,11 +42,9 @@ class Device(BaseTable, table=True):
         )
     )
     serial: Serial_t = Field(sa_column=Column(String, unique=True, index=True))
-    vid: int
-    pid: int
-    path: Optional[str]
     state: ConnectionState = \
-        Field(sa_column=Column(Integer, nullable=False, default=ConnectionState.INITIAL))
+        Field(default=ConnectionState.INITIAL,
+              sa_column=Column(Integer, nullable=False, default=ConnectionState.INITIAL))
 
     gateways: Gateway = Relationship(back_populates='devices')
     sessions: list['Session'] = Relationship(
