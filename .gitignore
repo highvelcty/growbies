@@ -2,15 +2,15 @@
 *.pyc
 
 # Build, distribution, virtual environment
-build/
-dist/
-venv/
-*.egg-info/
+build
+dist
+venv
+*.egg-info
 
 # Debian build artifacts
-pkg/deb/debian/growbies/
-pkg/deb/debian/src/
-pkg/deb/debian/tmp/
+pkg/deb/debian/growbies
+pkg/deb/debian/src
+pkg/deb/debian/tmp
 pkg/deb/debian/*.debhelper
 pkg/deb/debian/*.substvars
 pkg/deb/debian/files
@@ -19,7 +19,7 @@ pkg/growbies_*
 # testing coverage
 .coverage
 .coverage.*
-htmlcov/
+htmlcov
 output/*
 !output/.gitkeep
 
