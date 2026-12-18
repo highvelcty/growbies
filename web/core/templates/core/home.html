@@ -1,12 +1,117 @@
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Growbies</title>
+    <link rel="stylesheet" href="{% static 'core/css/app.css' %}">
+    <script src="{% static 'core/js/app.js' %}" defer></script>
 </head>
 <body>
-    <h1>Hello, Growbies!</h1>
-    <p>Welcome to the Growbies web application.</p>
+<div id="app">
+
+    <aside id="sidebar">
+
+        <header id="app-header">
+            <button id="menu-button" class="icon-button" aria-label="Application menu">
+                ☰
+            </button>
+            <span class="app-name">Growbies</span>
+        </header>
+
+        <section id="navigation">
+            <div class="pane-heading">
+                <select id="navigation-mode" aria-label="Navigation category">
+                    <option value="devices">Devices</option>
+                    <option value="projects">Projects</option>
+                    <option value="sessions">Sessions</option>
+                    <option value="tags">Tags</option>
+                </select>
+            </div>
+
+            <div id="navigation-tree">
+                <div class="tree-group">
+                    <button class="tree-node account-node" aria-expanded="true">
+                        <span class="tree-arrow">▾</span>
+                        Account
+                    </button>
+
+                    <div class="tree-children">
+                        <button class="tree-node gateway-node" aria-expanded="true">
+                            <span class="tree-arrow">▾</span>
+                            Gateway
+                        </button>
+
+                        <div class="tree-children">
+                            <button class="tree-node device-node" data-item="Device A">
+                                <span class="tree-branch">├──</span>
+                                Device A
+                            </button>
+                            <button class="tree-node device-node" data-item="Device B">
+                                <span class="tree-branch">└──</span>
+                                Device B
+                            </button>
+                        </div>
+
+                        <button class="tree-node gateway-node" aria-expanded="true">
+                            <span class="tree-arrow">▾</span>
+                            Gateway
+                        </button>
+
+                        <div class="tree-children">
+                            <button class="tree-node device-node" data-item="Device C">
+                                <span class="tree-branch">└──</span>
+                                Device C
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="navigation-tools">
+            <div class="tool-row">
+                <button id="refresh-button" class="tool-button">↻ Refresh</button>
+                <button id="filter-button" class="tool-button">⚲ Filter</button>
+            </div>
+            <div class="tool-row">
+                <button id="sort-button" class="tool-button">⇅ Sort</button>
+                <input id="search-input" type="search" placeholder="⌕ Search"
+                       aria-label="Search navigation">
+            </div>
+        </footer>
+
+    </aside>
+
+    <main id="workspace">
+
+        <header id="tab-bar" role="tablist" aria-label="Workspace tabs">
+            <button class="tab active" role="tab" aria-selected="true"
+                    data-tab="info">
+                Info
+            </button>
+        </header>
+
+        <section id="tab-content">
+            <div id="info-panel" class="tab-panel">
+                <div class="welcome">
+                    <h1>Growbies</h1>
+                    <p>Welcome to the Growbies workspace.</p>
+                    <p class="muted">Select an item from the navigation pane to get started.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="application-menu" hidden>
+        <button type="button">Account</button>
+        <button type="button">Settings</button>
+        <button type="button">Login</button>
+    </div>
+
+</div>
 </body>
 </html>

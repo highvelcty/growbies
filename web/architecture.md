@@ -92,7 +92,34 @@ prematurely separated Django apps.
 
 ## 3. Application shell and layout
 
-The application has three persistent regions.
+```plaintext
+┌──────────────────────────┬────────────────────────────────────────┐
+│                          │                                        │
+│     Application pane     │  ┌────────┬──────────┬──────────────┐  │
+│                          │  │  Info  │  Tab 2   │   Tab 3      │  │
+├──────────────────────────┤  └────────┴──────────┴──────────────┘  │
+│                          │                                        │
+│     Navigation pane      │                                        │
+│                          │                                        │
+│  ┌────────────────────┐  │                                        │
+│  │ Devices          ▼ │  │                                        │
+│  └────────────────────┘  │                                        │
+│                          │                                        │
+│  ▾ Account               │                                        │
+│    ▾ Gateway             │           Workspace notebook           │
+│      ├── Device A        │                                        │
+│      ├── Device B        │                                        │
+│    ▾ Gateway             │                                        │
+│      └── Device C        │                                        │
+│                          │                                        │
+│                          │                                        │
+├──────────────────────────┤                                        │
+│                          │                                        │
+│  ↻ Refresh  ⚲ Filter     │                                        │
+│  ⇅ Sort     ⌕ Search     │                                        │
+│                          │                                        │
+└──────────────────────────┴────────────────────────────────────────┘
+```
 
 ### 3.1 Header
 
