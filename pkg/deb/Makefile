@@ -58,6 +58,7 @@ image:
 ${PATH_DIST}: $(src_watch)
 	podman container exec -it --env REPO_ROOT=${INTERNAL_WORKDIR}/${PATH_DEBIAN_SRC} \
 		${CONTAINER_NAME} \
+		/bin/bash -c "source ${PATH_USR_LIB_GROWBIES_VENV_ACTIVATE} && make internal_build" \
 		make internal_build
 
 #enter: start

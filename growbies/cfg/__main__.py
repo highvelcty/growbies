@@ -3,7 +3,7 @@ from enum import StrEnum
 import sys
 
 from . import __doc__ as pkg_doc
-from .cfg import Cfg
+from . import get_cfg, get_secrets
 from growbies.constants import APPNAME
 
 SUBCMD = 'subcmd'
@@ -42,10 +42,16 @@ if SubCmd.INIT == sub_cmd:
                 break
             else:
                 print('Unrecognized input.')
-    _cfg = Cfg()
+
+    _cfg = get_cfg()
     _cfg.save()
     print(f'Initialized {APPNAME.capitalize()} configuration at: {_cfg.path}')
+
+    _secrets = get_secrets()
+    _secrets.save(generate_secret=True)
+    print(f'Initialized {APPNAME.capitalize()} secrets configuration at: {_secrets.path}')
+
 else:
-    print(Cfg())
+    print(get_cfg())
 
 

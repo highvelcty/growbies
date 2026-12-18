@@ -25,6 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Growbies configuration
 cfg = get_cfg()
 secrets = get_secrets()
+secrets.load()
 
 SECRET_KEY = secrets.django.secret_key
 if not SECRET_KEY:

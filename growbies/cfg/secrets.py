@@ -1,4 +1,5 @@
 import configparser
+import secrets
 from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path
@@ -14,6 +15,9 @@ class Django:
 
 @dataclass
 class Secrets:
+    N_BYTES = 50
+    PERMISSIONS = 0o600
+
     class Section(StrEnum):
         DJANGO = 'django'
 
@@ -27,17 +31,36 @@ class Secrets:
         """Return the secrets file path."""
         return InstallPaths.secrets_file()
 
-    def __post_init__(self):
-        """Load secrets from file and environment. Called after __init__, provided by dataclass"""
-        if self.path.exists():
-            cfg = configparser.ConfigParser(interpolation=None)
-            cfg.read(self.path)
+    def generate_secret(self):
+        return secrets.token_urlsafe(self.N_BYTES)
 
-            self.django.secret_key = cfg.get(
-                self.Section.DJANGO,
-                self.DjangoSectionKey.SECRET_KEY,
-                fallback=self.django.secret_key
-            )
+    def save(self, generate_secret = False):
+        """Save secrets to the configuration file."""
+        cfg = configparser.ConfigParser(interpolation=None)
+
+        if generate_secret:
+            cfg[self.Section.DJANGO] = {
+                self.DjangoSectionKey.SECRET_KEY: self.generate_secret()
+            }
+
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+
+        with self.path.open('w') as f:
+            cfg.write(f)
+
+        # Restrict access to the secrets file.
+        self.path.chmod(self.PERMISSIONS)
+
+    def load(self):
+        # interpolation None allows "%" in the secret key to be read literally
+        cfg = configparser.ConfigParser(interpolation=None)
+        cfg.read(self.path)
+
+        self.django.secret_key = cfg.get(
+            self.Section.DJANGO,
+            self.DjangoSectionKey.SECRET_KEY,
+            fallback=self.django.secret_key
+        )
 
         self.django.secret_key = get(
             EnvironmentKey.DJANGO_SECRET_KEY,
