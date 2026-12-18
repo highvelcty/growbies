@@ -1,89 +1,18 @@
 
+import { Node } from "./node.js";
+import { NotebookManager } from "./notebook_manager.js";
+
 document.addEventListener("DOMContentLoaded", () => {
-    const tabBar = document.getElementById("tab-bar");
-    const tabContent = document.getElementById("tab-content");
     const tree = document.getElementById("navigation-tree");
     const searchInput = document.getElementById("search-input");
+    const workspace = document.getElementById("workspace");
 
-    const tabs = new Map([
-        ["info", {
-            title: "Info",
-            content: `
-                <div class="welcome">
-                    <h1>Growbies</h1>
-                    <p>Welcome to the Growbies workspace.</p>
-                    <p class="muted">
-                        Select an item from the navigation pane to get started.
-                    </p>
-                </div>`
-        }]
-    ]);
+    const notebookManager = new NotebookManager(workspace);
 
-    let activeTab = "info";
     let ascending = true;
 
-    function activateTab(id) {
-        if (!tabs.has(id)) return;
-
-        activeTab = id;
-
-        tabBar.querySelectorAll(".tab").forEach(tab => {
-            const active = tab.dataset.tab === id;
-            tab.classList.toggle("active", active);
-            tab.setAttribute("aria-selected", String(active));
-        });
-
-        tabContent.innerHTML = tabs.get(id).content;
-    }
-
-    function openTab(id, title) {
-        if (!tabs.has(id)) {
-            tabs.set(id, {
-                title,
-                content: `
-                    <div class="welcome">
-                        <h1>${escapeHTML(title)}</h1>
-                        <p class="muted">Workspace for ${escapeHTML(title)}.</p>
-                    </div>`
-            });
-
-            const tab = document.createElement("button");
-            tab.className = "tab";
-            tab.dataset.tab = id;
-            tab.setAttribute("role", "tab");
-            tab.setAttribute("aria-selected", "false");
-
-            const label = document.createElement("span");
-            label.textContent = title;
-            tab.appendChild(label);
-
-            const close = document.createElement("span");
-            close.className = "tab-close";
-            close.textContent = "×";
-            close.setAttribute("role", "button");
-            close.setAttribute("aria-label", `Close ${title} tab`);
-
-            tab.appendChild(close);
-            tabBar.appendChild(tab);
-        }
-
-        activateTab(id);
-    }
-
-    function closeTab(id) {
-        if (id === "info" || !tabs.has(id)) return;
-
-        tabs.delete(id);
-
-        tabBar.querySelector(`[data-tab="${CSS.escape(id)}"]`)?.remove();
-
-        if (activeTab === id) {
-            activateTab("info");
-        }
-    }
-
     function escapeHTML(value) {
-        return value.replace(/[&<>"']/g, char => ({
+        return String(value).replace(/[&<>"']/g, char => ({
             "&": "&amp;",
             "<": "&lt;",
             ">": "&gt;",
@@ -92,49 +21,102 @@ document.addEventListener("DOMContentLoaded", () => {
         })[char]);
     }
 
+    // Mock navigation hierarchy
+
+    const account = new Node({
+        id: 1,
+        type: "account",
+        name: "Account"
+    });
+
+    const gateway1 = account.addChild(new Node({
+        id: 10,
+        type: "gateway",
+        name: "Gateway 1"
+    }));
+
+    gateway1.addChild(new Node({
+        id: 100,
+        type: "device",
+        name: "Device A"
+    }));
+
+    gateway1.addChild(new Node({
+        id: 101,
+        type: "device",
+        name: "Device B"
+    }));
+
+    const gateway2 = account.addChild(new Node({
+        id: 11,
+        type: "gateway",
+        name: "Gateway 2"
+    }));
+
+    gateway2.addChild(new Node({
+        id: 102,
+        type: "device",
+        name: "Device C"
+    }));
+
+    // Associate existing mockup elements with Node instances.
+
+    const nodeByElement = new Map();
+
+    const accountElement = tree.querySelector(".account-node");
+    nodeByElement.set(accountElement, account);
+
+    const gatewayElements = tree.querySelectorAll(".gateway-node");
+    nodeByElement.set(gatewayElements[0], gateway1);
+    nodeByElement.set(gatewayElements[1], gateway2);
+
+    const deviceElements = tree.querySelectorAll(".device-node");
+
+    gateway1.children.forEach((node, index) => {
+        nodeByElement.set(deviceElements[index], node);
+    });
+
+    nodeByElement.set(deviceElements[2], gateway2.children[0]);
+
     // Navigation tree selection and expansion
 
     tree.addEventListener("click", event => {
-        const node = event.target.closest(".tree-node");
+        const element = event.target.closest(".tree-node");
+        if (!element) return;
+
+        if (element.hasAttribute("aria-expanded")) {
+            const expanded = element.getAttribute("aria-expanded") === "true";
+            element.setAttribute("aria-expanded", String(!expanded));
+
+            const arrow = element.querySelector(".tree-arrow");
+            if (arrow) arrow.textContent = expanded ? "▸" : "▾";
+        }
+
+        const node = nodeByElement.get(element);
         if (!node) return;
 
-        if (node.hasAttribute("aria-expanded")) {
-            const expanded = node.getAttribute("aria-expanded") === "true";
-            node.setAttribute("aria-expanded", String(!expanded));
+        tree.querySelectorAll(".tree-node.selected")
+            .forEach(item => item.classList.remove("selected"));
 
-            const arrow = node.querySelector(".tree-arrow");
-            if (arrow) arrow.textContent = expanded ? "▸" : "▾";
-
-            return;
-        }
-
-        if (node.dataset.item) {
-            tree.querySelectorAll(".tree-node.selected")
-                .forEach(item => item.classList.remove("selected"));
-
-            node.classList.add("selected");
-
-            const title = node.dataset.item;
-            const id = `device-${title.toLowerCase().replace(/\s+/g, "-")}`;
-
-            openTab(id, title);
-        }
+        element.classList.add("selected");
+        notebookManager.open(node);
     });
 
-    // Workspace tab selection and closing
+    // Notebook tab selection and closing
 
-    tabBar.addEventListener("click", event => {
+    workspace.addEventListener("click", event => {
         const tab = event.target.closest(".tab");
-        if (!tab) return;
+        if (!tab || !notebookManager.activeNotebook) return;
 
+        const notebook = notebookManager.activeNotebook;
         const id = tab.dataset.tab;
 
         if (event.target.closest(".tab-close")) {
-            closeTab(id);
+            notebook.closeTab(id);
             return;
         }
 
-        activateTab(id);
+        notebook.activateTab(id);
     });
 
     // Search navigation tree
@@ -143,12 +125,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const query = searchInput.value.toLowerCase().trim();
 
         tree.querySelectorAll(".tree-node").forEach(node => {
-            const matches = node.textContent.toLowerCase().includes(query);
-            node.hidden = !matches;
+            node.hidden = !node.textContent.toLowerCase().includes(query);
         });
     });
 
-    // Refresh resets the navigation search
+    // Refresh resets navigation search
 
     document.getElementById("refresh-button").addEventListener("click", () => {
         searchInput.value = "";
@@ -157,7 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Filter focuses the search field
+    // Filter focuses search field
 
     document.getElementById("filter-button").addEventListener("click", () => {
         searchInput.focus();
@@ -205,5 +186,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Initial state
 
-    activateTab("info");
+    notebookManager.open(account);
+    accountElement.classList.add("selected");
 });

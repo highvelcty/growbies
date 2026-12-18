@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Growbies</title>
     <link rel="stylesheet" href="{% static 'core/css/app.css' %}">
-    <script src="{% static 'core/js/app.js' %}" defer></script>
+    <script type="module" src="{% static 'core/js/app.js' %}"></script>
 </head>
 <body>
 <div id="app">
@@ -86,24 +86,6 @@
     </aside>
 
     <main id="workspace">
-
-        <header id="tab-bar" role="tablist" aria-label="Workspace tabs">
-            <button class="tab active" role="tab" aria-selected="true"
-                    data-tab="info">
-                Info
-            </button>
-        </header>
-
-        <section id="tab-content">
-            <div id="info-panel" class="tab-panel">
-                <div class="welcome">
-                    <h1>Growbies</h1>
-                    <p>Welcome to the Growbies workspace.</p>
-                    <p class="muted">Select an item from the navigation pane to get started.</p>
-                </div>
-            </div>
-        </section>
-
     </main>
 
     <div id="application-menu" hidden>
