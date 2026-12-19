@@ -62,7 +62,7 @@ class Cfg:
     @property
     def path(self) -> Path:
         """Return the configuration file path."""
-        return InstallPaths.config_file()
+        return InstallPaths.ETC_GROWBIES_CFG.value
 
     def __post_init__(self):
         """Load configuration from file and environment."""

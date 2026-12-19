@@ -29,7 +29,7 @@ class Secrets:
     @property
     def path(self) -> Path:
         """Return the secrets file path."""
-        return InstallPaths.secrets_file()
+        return InstallPaths.ETC_GROWBIES_SECRETS_CFG.value
 
     def generate_secret(self):
         return secrets.token_urlsafe(self.N_BYTES)

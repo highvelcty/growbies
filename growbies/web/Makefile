@@ -7,10 +7,6 @@ WEB_ROOT := $(CURDIR)
 # Python
 MANAGE := python manage.py
 
-# Growbies configuration
-GROWBIES_CONFIG_DIR ?= $(PROJECT_ROOT)/cfg
-export GROWBIES_CONFIG_DIR
-
 .PHONY: help run check migrate makemigrations createsuperuser shell test collectstatic clean
 
 .DEFAULT_GOAL := help

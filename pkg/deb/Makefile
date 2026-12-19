@@ -20,6 +20,7 @@ INTERNAL_WORKDIR = /code
 PATH_DIST = $(shell basename ${PATH_PKG_DEB_DIST})
 
 run_cmd = podman run --tty --interactive --rm \
+    --publish 8000:8000 \
  	$(shell ls /dev/ttyACM* /dev/ttyUSB* 2>/dev/null | sed 's|^|--device=|') \
 	--volume ${REPO_ROOT}/${PATH_PKG_DEB}:${INTERNAL_WORKDIR}
 
